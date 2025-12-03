@@ -1,0 +1,40 @@
+# Private planning documents - never commit
+.spec/
+CONTRACT.md
+
+# Dependencies & virtualenvs
+node_modules/
+.venv/
+.pnpm-store/
+__pycache__/
+*.pyc
+
+# Build outputs & caches
+.next/
+out/
+dist/
+coverage/
+.tsbuildinfo
+*.tsbuildinfo
+
+# Test, lint, and audit artifacts
+playwright-report/
+test-results/
+.lighthouseci/
+
+# Local runtime state, DB clusters, and JSONL streams
+var/
+.env
+.env.local
+.env.*.local
+
+# Large binary assets and audio dumps
+*.wav
+*.mp3
+*.ogg
+*.flac
+*.onnx
+*.pt
+*.pth
+*.bin
+*.safetensors

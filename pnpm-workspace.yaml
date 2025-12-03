@@ -1,0 +1,8 @@
+allowBuilds:
+  esbuild: true
+  protobufjs: false
+minimumReleaseAgeExclude:
+  - "@ai-sdk/gateway@4.0.157"
+  - "@ai-sdk/react@4.0.189"
+  - ai@7.0.184
+  - lucide-react@1.83.0
