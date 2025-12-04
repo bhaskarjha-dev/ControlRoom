@@ -1,0 +1,245 @@
+openapi: 3.1.0
+info:
+  title: CiteRight Retrieval and Answer API (C3)
+  version: 0.3.0
+  description: Permission-aware regulatory retrieval and cited answer streaming API over RBI and SEBI snapshots.
+paths:
+  /v1/search:
+    post:
+      operationId: searchCirculars
+      summary: Search ranked passages under caller JWT ACLs
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SearchRequest"
+      responses:
+        "200":
+          description: Ranked passage results
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SearchResponse"
+        "401":
+          description: Missing or invalid bearer token
+  /v1/answer:
+    post:
+      operationId: answerQuestion
+      summary: Answer a regulatory question as JSON or SSE stream with citations, spans and as_of date
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnswerRequest"
+      responses:
+        "200":
+          description: JSON answer or SSE RunEvent stream
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnswerResponse"
+            text/event-stream:
+              schema:
+                type: string
+        "401":
+          description: Missing or invalid bearer token
+  /v1/changes:
+    get:
+      operationId: listChanges
+      summary: List manifest and supersession diffs since a snapshot tag or ISO date
+      parameters:
+        - name: since
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Supersession and amendment records
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChangesResponse"
+components:
+  schemas:
+    TextSpan:
+      type: object
+      required: [start, end]
+      properties:
+        start:
+          type: integer
+          minimum: 0
+        end:
+          type: integer
+          minimum: 0
+        text:
+          type: string
+    Citation:
+      type: object
+      required: [doc_id, clause_id, span, quote, link_url]
+      properties:
+        doc_id:
+          type: string
+        clause_id:
+          type: string
+        span:
+          $ref: "#/components/schemas/TextSpan"
+        asOf:
+          type: string
+        quote:
+          type: string
+        link_url:
+          type: string
+        tenant_id:
+          type: string
+    UsageCall:
+      type: object
+      required: [operation, alias, resolved_model]
+      properties:
+        operation:
+          type: string
+        alias:
+          type: string
+        resolved_model:
+          type: string
+    UsageSummary:
+      type: object
+      required: [input_tokens, cached_tokens, output_tokens, cost_inr, latency_ms]
+      properties:
+        input_tokens:
+          type: integer
+          minimum: 0
+        cached_tokens:
+          type: integer
+          minimum: 0
+        output_tokens:
+          type: integer
+          minimum: 0
+        cost_inr:
+          type: number
+          minimum: 0
+        latency_ms:
+          type: number
+          minimum: 0
+        calls:
+          type: array
+          items:
+            $ref: "#/components/schemas/UsageCall"
+    SearchRequest:
+      type: object
+      required: [query]
+      properties:
+        query:
+          type: string
+        top_k:
+          type: integer
+          default: 5
+          minimum: 1
+          maximum: 20
+        as_of:
+          type: string
+        snapshot_tag:
+          type: string
+        applies_to:
+          type: string
+    SearchPassage:
+      type: object
+      required: [doc_id, clause_id, span, score, snippet, snapshot_tag]
+      properties:
+        doc_id:
+          type: string
+        clause_id:
+          type: string
+        span:
+          $ref: "#/components/schemas/TextSpan"
+        score:
+          type: number
+        snippet:
+          type: string
+        snapshot_tag:
+          type: string
+        as_of:
+          type: string
+        tenant_id:
+          type: string
+    SearchResponse:
+      type: object
+      required: [snapshot_tag, tenant_id, passages]
+      properties:
+        snapshot_tag:
+          type: string
+        tenant_id:
+          type: string
+        passages:
+          type: array
+          items:
+            $ref: "#/components/schemas/SearchPassage"
+    AnswerRequest:
+      type: object
+      required: [query]
+      properties:
+        query:
+          type: string
+        as_of:
+          type: string
+        snapshot_tag:
+          type: string
+        stream:
+          type: boolean
+          default: true
+    AnswerResponse:
+      type: object
+      required: [run_id, trace_id, answer, citations, refused, snapshot_tag, as_of, disclaimer, usage]
+      properties:
+        run_id:
+          type: string
+        trace_id:
+          type: string
+        tenant_id:
+          type: string
+        answer:
+          type: string
+        citations:
+          type: array
+          items:
+            $ref: "#/components/schemas/Citation"
+        refused:
+          type: boolean
+        refusal_code:
+          type: ["string", "null"]
+        snapshot_tag:
+          type: string
+        as_of:
+          type: string
+        disclaimer:
+          type: string
+        usage:
+          $ref: "#/components/schemas/UsageSummary"
+    ChangeRecord:
+      type: object
+      required: [doc_id, version, effective_from]
+      properties:
+        doc_id:
+          type: string
+        version:
+          type: string
+        supersedes:
+          type: ["string", "null"]
+        amends:
+          type: ["string", "null"]
+        repeals:
+          type: ["string", "null"]
+        effective_from:
+          type: string
+    ChangesResponse:
+      type: object
+      required: [since, changes]
+      properties:
+        since:
+          type: string
+        changes:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChangeRecord"

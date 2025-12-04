@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://controlroom.local/contracts/c4-dutybound.schema.json",
+  "title": "C4 Dutybound Agent Run Lifecycle, SSE RunEvent Union, and Approval API",
+  "type": "object",
+  "$defs": {
+    "RunState": {
+      "type": "string",
+      "enum": [
+        "created",
+        "running",
+        "awaiting_approval",
+        "completed",
+        "failed",
+        "cancelled",
+        "rejected"
+      ]
+    },
+    "A2ATaskState": {
+      "type": "string",
+      "enum": ["submitted", "working", "completed", "failed", "canceled", "rejected", "input-required"]
+    },
+    "RiskLevel": {
+      "type": "string",
+      "enum": ["low", "medium", "high", "critical"]
+    },
+    "TextSpan": {
+      "type": "object",
+      "required": ["start", "end"],
+      "properties": {
+        "start": { "type": "integer", "minimum": 0 },
+        "end": { "type": "integer", "minimum": 0 },
+        "text": { "type": "string" }
+      }
+    },
+    "CitationPayload": {
+      "type": "object",
+      "required": ["doc_id", "clause_id", "span", "asOf", "quote"],
+      "properties": {
+        "doc_id": { "type": "string" },
+        "clause_id": { "type": "string" },
+        "span": { "$ref": "#/$defs/TextSpan" },
+        "asOf": { "type": "string" },
+        "quote": { "type": "string" },
+        "link_url": { "type": "string" },
+        "snapshot_tag": { "type": "string" },
+        "disclaimer": { "type": "string" }
+      }
+    },
+    "ApprovalPreview": {
+      "type": "object",
+      "required": ["system", "operation", "title", "fields"],
+      "properties": {
+        "system": { "type": "string" },
+        "operation": { "type": "string" },
+        "title": { "type": "string" },
+        "fields": {
+          "type": "object",
+          "additionalProperties": { "type": ["string", "number", "boolean", "null"] }
+        }
+      }
+    },
+    "RunEventEnvelope": {
+      "type": "object",
+      "required": ["run_id", "seq", "timestamp", "trace_id", "type", "payload"],
+      "properties": {
+        "run_id": { "type": "string", "minLength": 3 },
+        "seq": { "type": "integer", "minimum": 1 },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "trace_id": { "type": "string", "pattern": "^[0-9a-f]{32}$" },
+        "type": {
+          "type": "string",
+          "enum": [
+            "run.started",
+            "run.resumed",
+            "text.delta",
+            "tool_call.started",
+            "tool_call.finished",
+            "approval.requested",
+            "approval.decided",
+            "citation",
+            "usage",
+            "error",
+            "run.finished"
+          ]
+        },
+        "payload": { "type": "object" }
+      }
+    },
+    "ApprovalDecisionRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action_hash", "decision", "reason"],
+      "properties": {
+        "action_hash": { "type": "string", "minLength": 8 },
+        "decision": { "type": "string", "enum": ["approved", "rejected"] },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

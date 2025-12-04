@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://controlroom.local/contracts/c8-evidence.schema.json",
+  "title": "C8 Evidence Block Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project",
+    "repository",
+    "generated_at",
+    "commit_sha",
+    "ci_run_url",
+    "rows"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "project": { "type": "string", "minLength": 1 },
+    "repository": { "type": "string", "minLength": 1 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "commit_sha": { "type": "string", "minLength": 7 },
+    "ci_run_url": { "type": "string" },
+    "rows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "claim",
+          "kind",
+          "metric",
+          "value",
+          "interval",
+          "n",
+          "method",
+          "verifiability",
+          "status",
+          "command",
+          "reproduction_minutes",
+          "reproduction_cost_inr",
+          "date",
+          "commit",
+          "model_or_hardware",
+          "results_path"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Z0-9_-]+$" },
+          "claim": { "type": "string" },
+          "kind": { "type": "string", "enum": ["comparison", "count", "cost", "latency", "other"] },
+          "metric": { "type": "string" },
+          "value": { "type": "string" },
+          "interval": { "type": "string" },
+          "n": { "type": "string" },
+          "method": { "type": "string" },
+          "verifiability": { "type": "string", "enum": ["V1", "V2", "V3"] },
+          "status": { "type": "string", "enum": ["verified", "withheld", "scope-limited"] },
+          "command": { "type": "string" },
+          "reproduction_minutes": { "type": "number", "minimum": 0 },
+          "reproduction_cost_inr": { "type": "number", "minimum": 0 },
+          "date": { "type": "string" },
+          "commit": { "type": "string" },
+          "model_or_hardware": { "type": "string" },
+          "results_path": { "type": "string" }
+        }
+      }
+    }
+  }
+}

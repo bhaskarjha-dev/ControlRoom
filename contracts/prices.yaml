@@ -1,0 +1,30 @@
+schema_version: "1.0.0"
+as_of: "2026-11-15"
+usd_to_inr: 84.50
+source: "Public list prices as of 2026-11-15 for deterministic INR unit-economics accounting"
+aliases:
+  chat-default:
+    provider: google
+    resolved_model: gemini-2.5-flash
+    input_per_1m_usd: 0.15
+    cached_per_1m_usd: 0.0375
+    output_per_1m_usd: 0.60
+  chat-cheap:
+    provider: groq
+    resolved_model: llama-3.3-70b-versatile
+    input_per_1m_usd: 0.59
+    cached_per_1m_usd: 0.295
+    output_per_1m_usd: 0.79
+  judge:
+    provider: google
+    resolved_model: gemini-2.5-pro
+    input_per_1m_usd: 1.25
+    cached_per_1m_usd: 0.3125
+    output_per_1m_usd: 10.00
+  local-voice:
+    provider: local-ada
+    resolved_model: faster-whisper-small-cuda+kokoro-mms
+    input_per_1m_usd: 0.0
+    cached_per_1m_usd: 0.0
+    output_per_1m_usd: 0.0
+    gpu_hourly_inr: 0.0

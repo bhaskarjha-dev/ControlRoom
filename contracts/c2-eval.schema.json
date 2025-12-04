@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://controlroom.local/contracts/c2-eval.schema.json",
+  "title": "C2 Evaluation Datasets, Feedback, UX Telemetry and Results",
+  "type": "object",
+  "$defs": {
+    "ReasonCode": {
+      "type": "string",
+      "enum": [
+        "wrong_conclusion",
+        "unsupported_citation",
+        "wrong_span",
+        "source_out_of_date",
+        "wrong_owner",
+        "latency_too_slow",
+        "bad_tool_call",
+        "wrong_refusal",
+        "accurate_citation",
+        "clear_preview",
+        "other"
+      ]
+    },
+    "FeedbackRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_kind",
+        "feedback_id",
+        "run_id",
+        "seq",
+        "trace_id",
+        "backend",
+        "target_kind",
+        "approval_id",
+        "rating",
+        "reason",
+        "reason_code",
+        "tenant_id",
+        "created_at"
+      ],
+      "properties": {
+        "record_kind": { "const": "feedback" },
+        "feedback_id": { "type": "string", "pattern": "^fb_[A-Za-z0-9_-]+$" },
+        "run_id": { "type": "string", "minLength": 3 },
+        "seq": { "type": "integer", "minimum": 0 },
+        "trace_id": { "type": "string", "pattern": "^[0-9a-f]{32}$" },
+        "backend": { "type": "string", "enum": ["dutybound", "citeright"] },
+        "target_kind": { "type": "string", "enum": ["answer", "approval", "citation", "tool_call"] },
+        "approval_id": { "type": ["string", "null"] },
+        "rating": { "type": "string", "enum": ["up", "down"] },
+        "reason": { "$ref": "#/$defs/ReasonCode" },
+        "reason_code": { "$ref": "#/$defs/ReasonCode" },
+        "tenant_id": { "type": "string", "minLength": 1 },
+        "created_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "UxTelemetryRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_kind",
+        "run_id",
+        "trace_id",
+        "suite_target",
+        "ttft_ms",
+        "ttfs_ms",
+        "stop_latency_ms",
+        "approval_round_trip_ms",
+        "stream_errors",
+        "reconnects",
+        "terminal_state",
+        "created_at"
+      ],
+      "properties": {
+        "record_kind": { "const": "ux_telemetry" },
+        "run_id": { "type": "string", "minLength": 3 },
+        "trace_id": { "type": "string", "pattern": "^[0-9a-f]{32}$" },
+        "suite_target": { "type": "string", "enum": ["dutybound", "citeright"] },
+        "ttft_ms": { "type": ["number", "null"], "minimum": 0 },
+        "ttfs_ms": { "type": ["number", "null"], "minimum": 0 },
+        "stop_latency_ms": { "type": ["number", "null"], "minimum": 0 },
+        "approval_round_trip_ms": { "type": ["number", "null"], "minimum": 0 },
+        "stream_errors": { "type": "integer", "minimum": 0 },
+        "reconnects": { "type": "integer", "minimum": 0 },
+        "terminal_state": {
+          "type": "string",
+          "enum": ["completed", "cancelled", "failed", "rejected", "awaiting_approval", "running"]
+        },
+        "created_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "CandidateCase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "input", "target", "metadata"],
+      "properties": {
+        "id": { "type": "string", "minLength": 3 },
+        "input": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["run_id", "seq", "trace_id"],
+          "properties": {
+            "run_id": { "type": "string" },
+            "seq": { "type": "integer", "minimum": 0 },
+            "trace_id": { "type": "string", "pattern": "^[0-9a-f]{32}$" }
+          }
+        },
+        "target": { "type": "null" },
+        "metadata": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["split", "suite_kind", "source", "failure_class", "tags"],
+          "properties": {
+            "split": { "type": "string", "enum": ["candidate", "dev", "test"] },
+            "suite_kind": { "const": "online" },
+            "source": { "type": "string", "pattern": "^feedback:" },
+            "failure_class": { "$ref": "#/$defs/ReasonCode" },
+            "tags": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "MetricEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "value", "ci_low", "ci_high", "ci_method", "resamples", "n", "seeds"],
+      "properties": {
+        "name": { "type": "string" },
+        "value": { "type": "number" },
+        "ci_low": { "type": ["number", "null"] },
+        "ci_high": { "type": ["number", "null"] },
+        "ci_method": { "type": ["string", "null"] },
+        "resamples": { "type": ["integer", "null"] },
+        "n": { "type": "integer", "minimum": 0 },
+        "seeds": {
+          "type": "array",
+          "items": { "type": "integer" }
+        }
+      }
+    },
+    "ResultsFile": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "suite",
+        "suite_kind",
+        "dataset_version",
+        "commit_sha",
+        "timestamp",
+        "metrics"
+      ],
+      "properties": {
+        "schema_version": { "const": "1.0.0" },
+        "suite": { "type": "string" },
+        "suite_kind": { "type": "string", "enum": ["offline", "online"] },
+        "dataset_version": { "type": "string" },
+        "commit_sha": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "hardware": { "type": "string" },
+        "processed_feedback_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "metrics": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/MetricEntry" }
+        }
+      }
+    }
+  }
+}
