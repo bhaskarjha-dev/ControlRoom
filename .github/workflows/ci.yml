@@ -1,0 +1,80 @@
+name: ControlRoom CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: controlroom_ci_password
+          POSTGRES_DB: controlroom
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:controlroom_ci_password@127.0.0.1:5432/controlroom
+      AUTH_SECRET: ci-ephemeral-session-secret-32-characters
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "25"
+          cache: pnpm
+
+      - name: Setup uv and Python 3.13
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: |
+          pnpm install --frozen-lockfile
+          uv sync --python 3.13 --extra dev
+
+      - name: Static checks and unit/contract tests
+        run: |
+          pnpm exec biome check .
+          pnpm exec tsc --noEmit
+          pnpm exec vitest run
+          uv run pytest
+          uv run ruff check tools voice tests/python
+
+      - name: Dual Next.js 16 builds (standalone and static replay)
+        run: |
+          pnpm build
+          pnpm build:replay
+
+      - name: Install Playwright Chromium and run E2E suites
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          node scripts/task.mjs eval --suite=e2e
+          node scripts/task.mjs eval --suite=replay
+          node scripts/task.mjs eval --suite=freshness
+          node scripts/task.mjs eval --suite=ux
+
+      - name: Verify C8 evidence schema
+        run: |
+          node scripts/task.mjs evidence

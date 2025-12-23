@@ -1,0 +1,61 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: controlroom_dev_password
+      POSTGRES_DB: controlroom
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d controlroom"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mock-backends:
+    image: python:3.13-slim
+    working_dir: /app
+    volumes:
+      - .:/app
+    command:
+      [
+        "sh",
+        "-c",
+        "pip install --no-cache-dir fastapi uvicorn pydantic pyjwt cryptography httpx pyyaml jsonschema google-genai openai anthropic && python tools/mock-backends/server.py",
+      ]
+    environment:
+      MOCK_BACKEND_PORT: "8010"
+      OIDC_ISSUER_URL: "http://mock-backends:8010/oidc"
+    ports:
+      - "8010:8010"
+
+  online-scorer:
+    image: python:3.13-slim
+    working_dir: /app
+    volumes:
+      - .:/app
+    command:
+      [
+        "sh",
+        "-c",
+        "pip install --no-cache-dir jsonschema numpy scipy && python tools/online-scorer/score_online.py --watch-interval 5",
+      ]
+
+  controlroom:
+    build: .
+    environment:
+      PORT: "3000"
+      DATABASE_URL: "postgresql://postgres:controlroom_dev_password@postgres:5432/controlroom"
+      AUTH_SECRET: "change-me-compose-secret-32-characters"
+      OIDC_ISSUER_URL: "http://mock-backends:8010/oidc"
+      DUTYBOUND_URL: "http://mock-backends:8010"
+      CITERIGHT_URL: "http://mock-backends:8010"
+      CONTROLROOM_DATA_DIR: "/app/var"
+    ports:
+      - "3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mock-backends:
+        condition: service_started
