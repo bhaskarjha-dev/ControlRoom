@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "controlroom-replay",
+  "compatibility_date": "2026-11-15",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [
+    {
+      "pattern": "controlroom.bhaskarjha.dev/*",
+      "zone_name": "bhaskarjha.dev"
+    }
+  ]
+}
