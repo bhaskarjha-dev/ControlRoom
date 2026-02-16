@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "fidelity",
+  "suite_kind": "offline",
+  "dataset_version": "recordings-v1+fast-check",
+  "commit_sha": "4cbc440",
+  "timestamp": "2026-02-16T08:05:07.807Z",
+  "hardware": "node-25-vitest",
+  "metrics": [
+    {
+      "name": "property_fuzz_runs",
+      "value": 1000,
+      "ci_low": null,
+      "ci_high": null,
+      "ci_method": null,
+      "resamples": null,
+      "n": 1000,
+      "seeds": [1]
+    },
+    {
+      "name": "reattach_duplicate_events",
+      "value": 0,
+      "ci_low": null,
+      "ci_high": null,
+      "ci_method": null,
+      "resamples": null,
+      "n": 1000,
+      "seeds": [1]
+    },
+    {
+      "name": "unit_tests_passed",
+      "value": 10,
+      "ci_low": null,
+      "ci_high": null,
+      "ci_method": null,
+      "resamples": null,
+      "n": 10,
+      "seeds": []
+    }
+  ]
+}

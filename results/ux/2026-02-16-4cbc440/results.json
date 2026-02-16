@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "ux",
+  "suite_kind": "offline",
+  "dataset_version": "c6-ux-v1",
+  "commit_sha": "4cbc440",
+  "timestamp": "2026-02-16T08:24:28.782Z",
+  "hardware": "local-c3-c4-c6",
+  "metrics": [
+    {
+      "name": "ttft_p95_ms",
+      "value": 265,
+      "ci_low": null,
+      "ci_high": null,
+      "ci_method": null,
+      "resamples": null,
+      "n": 3,
+      "seeds": []
+    },
+    {
+      "name": "c6_spans_captured",
+      "value": 152,
+      "ci_low": null,
+      "ci_high": null,
+      "ci_method": null,
+      "resamples": null,
+      "n": 3,
+      "seeds": []
+    },
+    {
+      "name": "c6_pii_leaked",
+      "value": 0,
+      "ci_low": null,
+      "ci_high": null,
+      "ci_method": null,
+      "resamples": null,
+      "n": 3,
+      "seeds": []
+    }
+  ]
+}

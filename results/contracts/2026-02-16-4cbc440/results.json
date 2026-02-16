@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "contracts",
+  "suite_kind": "offline",
+  "dataset_version": "contracts-v0.3",
+  "commit_sha": "4cbc440",
+  "timestamp": "2026-02-16T08:05:06.199Z",
+  "hardware": "node-25-ajv",
+  "metrics": [
+    {
+      "name": "contract_checks_passed",
+      "value": 3,
+      "ci_low": null,
+      "ci_high": null,
+      "ci_method": null,
+      "resamples": null,
+      "n": 3,
+      "seeds": []
+    },
+    {
+      "name": "explicit_any_at_seams",
+      "value": 0,
+      "ci_low": null,
+      "ci_high": null,
+      "ci_method": null,
+      "resamples": null,
+      "n": 1,
+      "seeds": []
+    },
+    {
+      "name": "c6_pii_leaked",
+      "value": 0,
+      "ci_low": null,
+      "ci_high": null,
+      "ci_method": null,
+      "resamples": null,
+      "n": 1,
+      "seeds": []
+    }
+  ]
+}
