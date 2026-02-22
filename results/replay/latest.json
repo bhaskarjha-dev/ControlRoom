@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "replay",
+  "suite_kind": "offline",
+  "dataset_version": "recordings-v1",
+  "commit_sha": "8c90bc9",
+  "timestamp": "2026-02-22T08:29:09.096Z",
+  "hardware": "static-export-chromium",
+  "metrics": [
+    {
+      "name": "off_origin_requests",
+      "value": 0,
+      "ci_low": null,
+      "ci_high": null,
+      "ci_method": null,
+      "resamples": null,
+      "n": 1,
+      "seeds": []
+    },
+    {
+      "name": "replay_deep_link_pass",
+      "value": 1,
+      "ci_low": null,
+      "ci_high": null,
+      "ci_method": null,
+      "resamples": null,
+      "n": 1,
+      "seeds": []
+    }
+  ]
+}

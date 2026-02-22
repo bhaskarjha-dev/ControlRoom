@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "lighthouse",
+  "suite_kind": "offline",
+  "dataset_version": "6-states-desktop-mobile",
+  "commit_sha": "8c90bc9",
+  "timestamp": "2026-02-22T08:30:10.765Z",
+  "hardware": "lighthouse-chromium",
+  "states": [
+    {
+      "name": "console-live-desktop",
+      "score": 100
+    },
+    {
+      "name": "approvals-desktop",
+      "score": 100
+    },
+    {
+      "name": "traces-desktop",
+      "score": 100
+    },
+    {
+      "name": "evals-desktop",
+      "score": 100
+    },
+    {
+      "name": "voice-desktop",
+      "score": 100
+    },
+    {
+      "name": "console-replay-mobile",
+      "score": 100
+    }
+  ],
+  "metrics": [
+    {
+      "name": "lighthouse_a11y_min_score",
+      "value": 100,
+      "ci_low": null,
+      "ci_high": null,
+      "ci_method": null,
+      "resamples": null,
+      "n": 6,
+      "seeds": []
+    },
+    {
+      "name": "lighthouse_a11y_mean_score",
+      "value": 100,
+      "ci_low": null,
+      "ci_high": null,
+      "ci_method": null,
+      "resamples": null,
+      "n": 6,
+      "seeds": []
+    }
+  ]
+}

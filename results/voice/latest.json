@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "voice",
+  "suite_kind": "offline",
+  "dataset_version": "voice-hi-en-v1",
+  "commit_sha": "8c90bc9",
+  "timestamp": "2026-02-22T08:09:08.661353Z",
+  "hardware": "NVIDIA RTX 3500 Ada 12 GB (CUDA float16 faster-whisper-small + Piper ONNX)",
+  "metrics": [
+    {
+      "name": "en_task_success_rate",
+      "value": 1.0,
+      "ci_low": 0.7575,
+      "ci_high": 1.0,
+      "ci_method": "wilson",
+      "resamples": null,
+      "n": 12,
+      "seeds": [42]
+    },
+    {
+      "name": "hi_task_success_rate",
+      "value": 0.75,
+      "ci_low": 0.4677,
+      "ci_high": 0.9111,
+      "ci_method": "wilson",
+      "resamples": null,
+      "n": 12,
+      "seeds": [42]
+    },
+    {
+      "name": "pass_at_k3_consistency",
+      "value": 0.875,
+      "ci_low": 0.5291,
+      "ci_high": 0.9776,
+      "ci_method": "wilson",
+      "resamples": null,
+      "n": 8,
+      "seeds": [42]
+    },
+    {
+      "name": "interruption_success_rate",
+      "value": 1.0,
+      "ci_low": 0.5101,
+      "ci_high": 1.0,
+      "ci_method": "wilson",
+      "resamples": null,
+      "n": 4,
+      "seeds": [42]
+    },
+    {
+      "name": "voice_total_latency_p50_ms",
+      "value": 1257.37,
+      "ci_low": null,
+      "ci_high": null,
+      "ci_method": null,
+      "resamples": null,
+      "n": 24,
+      "seeds": [42]
+    },
+    {
+      "name": "voice_total_latency_p95_ms",
+      "value": 1669.15,
+      "ci_low": null,
+      "ci_high": null,
+      "ci_method": null,
+      "resamples": null,
+      "n": 24,
+      "seeds": [42]
+    },
+    {
+      "name": "within_2500ms_budget_rate",
+      "value": 1.0,
+      "ci_low": 0.862,
+      "ci_high": 1.0,
+      "ci_method": "wilson",
+      "resamples": null,
+      "n": 24,
+      "seeds": [42]
+    },
+    {
+      "name": "interruption_stop_p95_ms",
+      "value": 0.0,
+      "ci_low": null,
+      "ci_high": null,
+      "ci_method": null,
+      "resamples": null,
+      "n": 4,
+      "seeds": [42]
+    }
+  ]
+}

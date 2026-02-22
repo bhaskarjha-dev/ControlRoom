@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "e2e",
+  "suite_kind": "offline",
+  "dataset_version": "e2e-desk-v1",
+  "commit_sha": "8c90bc9",
+  "timestamp": "2026-02-22T08:29:05.123Z",
+  "hardware": "chromium-playwright-1.65",
+  "metrics": [
+    {
+      "name": "e2e_flows_passed",
+      "value": 5,
+      "ci_low": null,
+      "ci_high": null,
+      "ci_method": null,
+      "resamples": null,
+      "n": 5,
+      "seeds": []
+    },
+    {
+      "name": "cross_tenant_leaks",
+      "value": 0,
+      "ci_low": null,
+      "ci_high": null,
+      "ci_method": null,
+      "resamples": null,
+      "n": 2,
+      "seeds": []
+    },
+    {
+      "name": "axe_serious_critical",
+      "value": 0,
+      "ci_low": null,
+      "ci_high": null,
+      "ci_method": null,
+      "resamples": null,
+      "n": 5,
+      "seeds": []
+    }
+  ]
+}
